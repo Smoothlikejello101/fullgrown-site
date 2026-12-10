@@ -16,21 +16,26 @@
   /* The admin's page for the beta (Jason, Nov 7): who's in, who's waiting, and one button to approve or decline.
      Made for a phone: one column, big buttons. Everything on it comes from Supabase, for the admin's account only
      (supabase/10-beta-approve.sql in the app's repo); nothing on the page is secret. */
+  /* Colors: the design system's tokens, by their names, light and dark (the standard of Nov 9); the same values as
+     site.css. No color is typed in below this block. */
   :root {
-    --paper: #ede0c8; --card: #fffcf4; --ink: #2b2118; --ink-soft: #5e4f3f; --line: rgba(80, 60, 30, 0.18);
-    --field: #fffdf7; --leaf: #166534; --leaf-bg: #dcfce7; --warn: #9a3412; --warn-bg: #ffedd5; --bar: #b7a37c;
+    --paper: #ede0c8; --surface: #fffcf5; --ink: #1f2a22; --ink-muted: #57534e; --line: #e6dccb; --line-strong: #d4c8b2;
+    --line-control: #857862; --forest: #2f5d3a; --forest-hover: #244a2d; --forest-soft: #e5eee0; --forest-line: #5f8a66;
+    --on-forest: #fffcf5; --warn: #92400e; --warn-soft: #fdf3dc; --shadow-raised: 0 1px 2px rgba(31, 42, 34, 0.08);
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --paper: #1d1913; --card: #2b251d; --ink: #f1e8d6; --ink-soft: #c2b49c; --line: rgba(237, 224, 200, 0.14);
-      --field: #2a241c; --leaf: #86efac; --leaf-bg: #14321f; --warn: #fdba74; --warn-bg: #3b2414; --bar: #7a6a4f;
+      --paper: #1d1913; --surface: #2a241c; --ink: #f1e8d6; --ink-muted: #c2b49c; --line: #3d3529; --line-strong: #4d4334;
+      --line-control: #8a7d68; --forest: #9ccaa2; --forest-hover: #b6d9ba; --forest-soft: #2c3a2c; --forest-line: #6f9f77;
+      --on-forest: #1d1913; --warn: #f5c26b; --warn-soft: #3a2c14; --shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.4);
       color-scheme: dark;
     }
   }
   :root[data-theme="dark"] {
-    --paper: #1d1913; --card: #2b251d; --ink: #f1e8d6; --ink-soft: #c2b49c; --line: rgba(237, 224, 200, 0.14);
-    --field: #2a241c; --leaf: #86efac; --leaf-bg: #14321f; --warn: #fdba74; --warn-bg: #3b2414; --bar: #7a6a4f;
+    --paper: #1d1913; --surface: #2a241c; --ink: #f1e8d6; --ink-muted: #c2b49c; --line: #3d3529; --line-strong: #4d4334;
+    --line-control: #8a7d68; --forest: #9ccaa2; --forest-hover: #b6d9ba; --forest-soft: #2c3a2c; --forest-line: #6f9f77;
+    --on-forest: #1d1913; --warn: #f5c26b; --warn-soft: #3a2c14; --shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.4);
     color-scheme: dark;
   }
   * { box-sizing: border-box; }
@@ -40,74 +45,76 @@
   header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
   header img { width: 32px; height: 32px; border-radius: 8px; }
   header h1 { font: 600 22px/1.2 Fraunces, Georgia, serif; margin: 0; flex: 1; }
-  .updated { font-size: 13px; color: var(--ink-soft); margin: -8px 0 12px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin: 0 0 12px; }
+  .updated { font-size: 13px; color: var(--ink-muted); margin: -8px 0 12px; }
+  .card { background: var(--surface); border: 1px solid var(--line-strong); border-radius: 16px; box-shadow: var(--shadow-raised); padding: 16px; margin: 0 0 12px; }
   h2 { font-size: 15px; font-weight: 600; margin: 22px 0 8px; letter-spacing: 0.01em; }
-  h2 .n { color: var(--ink-soft); font-weight: 500; }
-  button { font: inherit; font-weight: 600; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line);
-    background: var(--field); color: var(--ink); cursor: pointer; }
-  button.primary { background: #166534; border-color: #166534; color: #fff; }
+  h2 .n { color: var(--ink-muted); font-weight: 500; }
+  button { font: inherit; font-weight: 600; min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid var(--line-control);
+    background: var(--surface); color: var(--ink); cursor: pointer; }
+  button.primary { background: var(--forest); border-color: var(--forest); color: var(--on-forest); }
+  button.primary:hover { background: var(--forest-hover); border-color: var(--forest-hover); }
   button.icon { min-width: 44px; padding: 0 10px; }
-  button:disabled { opacity: 0.55; cursor: default; }
-  button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--leaf); outline-offset: 2px; }
-  input, select { font: inherit; color: var(--ink); background: var(--field); border: 1px solid var(--line); border-radius: 10px;
+  button:disabled { opacity: 0.4; cursor: default; }
+  button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
+  input, select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line-control); border-radius: 8px;
     padding: 10px 12px; min-height: 44px; width: 100%; }
   label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; }
   .check { display: flex; align-items: center; gap: 10px; font-weight: 500; }
-  .check input { width: 22px; height: 22px; min-height: 0; }
+  .check input { width: 22px; height: 22px; min-height: 0; accent-color: var(--forest); }
   form { display: grid; gap: 12px; }
-  .hint { font-size: 14px; color: var(--ink-soft); margin: 0; }
-  .note { font-size: 14px; border-radius: 10px; padding: 10px 12px; margin: 0 0 12px; background: var(--warn-bg); color: var(--warn); }
-  .note.ok { background: var(--leaf-bg); color: var(--leaf); }
+  .hint { font-size: 14px; color: var(--ink-muted); margin: 0; }
+  .note { font-size: 14px; border-radius: 8px; padding: 10px 12px; margin: 0 0 12px; background: var(--warn-soft); color: var(--warn); }
+  .note.ok { background: var(--forest-soft); color: var(--forest); }
   /* Totals */
   .big { font: 600 34px/1.1 Fraunces, Georgia, serif; }
-  .big small { font: 500 16px/1.4 Inter, sans-serif; color: var(--ink-soft); }
-  .sub { color: var(--ink-soft); font-size: 14px; margin-top: 4px; }
-  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin: 4px 0; }
+  .big small { font: 500 16px/1.4 Inter, sans-serif; color: var(--ink-muted); }
+  .sub { color: var(--ink-muted); font-size: 14px; margin-top: 4px; }
+  .seg { display: inline-flex; border: 1px solid var(--line-control); border-radius: 8px; overflow: hidden; margin: 4px 0; }
   details.fold { margin-top: 14px; border-top: 1px solid var(--line); }
   details.fold > summary { list-style: none; cursor: pointer; font-weight: 600; padding: 12px 0 2px; min-height: 44px;
     display: flex; justify-content: space-between; align-items: center; }
   details.fold > summary::-webkit-details-marker { display: none; }
-  details.fold > summary::after { content: "▾"; color: var(--ink-soft); }
+  details.fold > summary::after { content: "▾"; color: var(--ink-muted); }
   details.fold[open] > summary::after { content: "▴"; }
-  .so-far { color: var(--ink-soft); font-size: 13px; white-space: nowrap; }
+  .so-far { color: var(--ink-muted); font-size: 13px; white-space: nowrap; }
   .seg button { border: 0; border-radius: 0; min-height: 36px; font-size: 14px; background: transparent; }
-  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-  .break h3 { font-size: 13px; font-weight: 600; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.05em; margin: 14px 0 6px; }
+  /* The one chosen, as anything chosen looks: the soft green, its edge, its words in forest. */
+  .seg button[aria-pressed="true"] { background: var(--forest-soft); color: var(--forest); box-shadow: inset 0 0 0 1px var(--forest-line); }
+  .break h3 { font-size: 13px; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.05em; margin: 14px 0 6px; }
   .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; font-size: 14px; margin: 4px 0; }
   .row .label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .row .bar { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
-  .row .bar i { display: block; height: 100%; background: var(--bar); border-radius: 3px; }
+  .row .bar i { display: block; height: 100%; background: var(--line-control); border-radius: 3px; }
   .row b { font-variant-numeric: tabular-nums; }
   /* A sign-up */
   .who { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
   .who strong { font-size: 18px; }
-  .when { font-size: 13px; color: var(--ink-soft); }
+  .when { font-size: 13px; color: var(--ink-muted); }
   dl { margin: 8px 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; font-size: 15px; }
-  dt { color: var(--ink-soft); }
+  dt { color: var(--ink-muted); }
   dd { margin: 0; overflow-wrap: anywhere; }
-  dd a { color: var(--leaf); }
+  dd a, .meta a { color: var(--forest); }
   .actions { display: flex; gap: 10px; margin-top: 14px; }
   .actions button { flex: 1; }
   .pending { display: flex; align-items: center; gap: 12px; margin-top: 14px; font-size: 15px; }
   .pending span { flex: 1; }
   .pending button { flex: 0 0 auto; min-width: 96px; }
   .status { margin-top: 12px; font-size: 14px; font-weight: 600; }
-  .status.good { color: var(--leaf); }
+  .status.good { color: var(--forest); }
   .status.bad { color: var(--warn); }
   details.card { padding: 0; }
   details.card > summary { list-style: none; padding: 14px 16px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; }
   details.card > summary::-webkit-details-marker { display: none; }
-  details.card > summary::after { content: "▾"; color: var(--ink-soft); }
+  details.card > summary::after { content: "▾"; color: var(--ink-muted); }
   details.card[open] > summary::after { content: "▴"; }
   details.card > .inner { padding: 0 16px 16px; }
   .line { border-top: 1px solid var(--line); padding: 12px 0; }
   .line:first-child { border-top: 0; padding-top: 0; }
   .line .who strong { font-size: 16px; }
-  .line .meta { font-size: 14px; color: var(--ink-soft); }
+  .line .meta { font-size: 14px; color: var(--ink-muted); }
   .line .actions { margin-top: 8px; }
   .code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; letter-spacing: 1px; }
-  .empty { color: var(--ink-soft); font-size: 15px; margin: 0; }
+  .empty { color: var(--ink-muted); font-size: 15px; margin: 0; }
   [hidden] { display: none !important; }
 </style>
 </head>

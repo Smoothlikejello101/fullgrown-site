@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FullGrown Garden Planner</title>
-<meta name="description" content="Plan a garden that actually works: every plant drawn at its full-grown size on your own yard, with facts you can check. Coming soon.">
+<meta name="description" content="Plan a garden that actually works: every plant drawn at its full-grown size on your own yard, with facts you can check. In beta: free while we test.">
 <!-- How the page looks when shared (Facebook, texts and the like): its own picture, not the app icon blown up. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FullGrown">
 <meta property="og:title" content="FullGrown Garden Planner">
-<meta property="og:description" content="Plan a garden that actually works: every plant drawn at its full-grown size on your own yard, with facts you can check. Coming soon.">
+<meta property="og:description" content="Plan a garden that actually works: every plant drawn at its full-grown size on your own yard, with facts you can check. In beta: free while we test.">
 <meta property="og:url" content="https://fullgrown.garden/">
 <meta property="og:image" content="https://fullgrown.garden/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -22,40 +22,38 @@
 <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css">
 <style>
+  /* Colors: the design system's tokens, by their names, light and dark (the standard of Nov 9); the same values as
+     site.css. No color is typed in below this block. The ground is plain kraft: the only grid is the plan's own,
+     inside the pictures (Jason, Dec 9: "the background is too busy"). */
   :root {
+    color-scheme: light;
     --paper: #ede0c8;
-    --paper-deep: #e3d3b4;
-    --grid: rgba(120, 90, 50, 0.13);
-    --grid-major: rgba(120, 90, 50, 0.24);
-    --ink: #2b2118;
-    --ink-soft: #5e4f3f;
-    --leaf: #16a34a;
-    --leaf-deep: #166534;
-    --teal: #14b8a6;
-    --bed: #78350f;
-    --card: rgba(255, 252, 244, 0.72);
-    --line: rgba(80, 60, 30, 0.18);
+    --paper-label: #7c5c2a;
+    --surface: #fffcf5;
+    --line-strong: #d4c8b2;
+    --ink: #1f2a22;
+    --ink-muted: #57534e;
+    --forest: #2f5d3a;
+    --forest-hover: #244a2d;
+    --on-forest: #fffcf5;
+    --shadow-raised: 0 1px 2px rgba(31, 42, 34, 0.08);
+    --shadow-overlay: 0 6px 20px rgba(31, 42, 34, 0.22);
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --paper: #1d1913;
-      --paper-deep: #26211a;
-      --grid: rgba(237, 224, 200, 0.06);
-      --grid-major: rgba(237, 224, 200, 0.12);
-      --ink: #f1e8d6;
-      --ink-soft: #c2b49c;
-      --leaf: #22c55e;
-      --leaf-deep: #86efac;
-      --teal: #2dd4bf;
-      --bed: #a16207;
-      --card: rgba(43, 37, 29, 0.78);
-      --line: rgba(237, 224, 200, 0.14);
+      color-scheme: dark;
+      --paper: #1d1913; --paper-label: #c2b49c; --surface: #2a241c; --line-strong: #4d4334;
+      --ink: #f1e8d6; --ink-muted: #c2b49c;
+      --forest: #9ccaa2; --forest-hover: #b6d9ba; --on-forest: #1d1913;
+      --shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.4); --shadow-overlay: 0 6px 20px rgba(0, 0, 0, 0.6);
     }
   }
   :root[data-theme="dark"] {
-    --paper: #1d1913; --paper-deep: #26211a; --grid: rgba(237, 224, 200, 0.06); --grid-major: rgba(237, 224, 200, 0.12);
-    --ink: #f1e8d6; --ink-soft: #c2b49c; --leaf: #22c55e; --leaf-deep: #86efac; --teal: #2dd4bf; --bed: #a16207;
-    --card: rgba(43, 37, 29, 0.78); --line: rgba(237, 224, 200, 0.14);
+    color-scheme: dark;
+    --paper: #1d1913; --paper-label: #c2b49c; --surface: #2a241c; --line-strong: #4d4334;
+    --ink: #f1e8d6; --ink-muted: #c2b49c;
+    --forest: #9ccaa2; --forest-hover: #b6d9ba; --on-forest: #1d1913;
+    --shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.4); --shadow-overlay: 0 6px 20px rgba(0, 0, 0, 0.6);
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
@@ -64,53 +62,64 @@
     min-height: 100vh;
     font: 400 17px/1.6 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     color: var(--ink);
-    background-color: var(--paper);
-    /* A planner's grid: a fine line every foot, a heavier one every five. */
-    background-image:
-      linear-gradient(var(--grid-major) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
-      linear-gradient(var(--grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+    background: var(--paper);
   }
   .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 20px 48px; }
   header { display: flex; align-items: center; gap: 10px; }
-  .mark { width: 34px; height: 34px; border-radius: 8px; box-shadow: 0 0 0 1px var(--line); }
+  .mark { width: 34px; height: 34px; border-radius: 8px; box-shadow: 0 0 0 1px var(--line-strong); }
   .word { font: 650 22px/1 Fraunces, Georgia, serif; letter-spacing: -0.01em; }
-  .hero { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 40px; align-items: center; padding: 56px 0 40px; }
+  .hero { display: grid; grid-template-columns: 0.82fr 1.18fr; gap: 40px; align-items: center; padding: 56px 0 40px; }
   .tag {
     display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
-    color: var(--leaf-deep); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px;
+    color: var(--forest); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 999px; padding: 5px 12px;
   }
   h1 { font: 500 clamp(38px, 6vw, 62px)/1.04 Fraunces, Georgia, serif; letter-spacing: -0.02em; margin: 18px 0 18px; text-wrap: balance; }
-  .lede { font-size: 19px; color: var(--ink-soft); max-width: 34em; margin: 0; }
-  .plan { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 10px 28px rgba(60, 40, 10, 0.18); }
+  .lede { font-size: 19px; color: var(--ink-muted); max-width: 34em; margin: 0; }
+  /* The way straight into the app: the page's one solid button, with a line under it. (As on the beta page: site.css.) */
+  .cta-row { margin: 22px 0 0; }
+  .cta {
+    display: inline-flex; align-items: center; min-height: 50px; padding: 0 24px; border-radius: 8px;
+    font: 600 17px/1 Inter, sans-serif; color: var(--on-forest); background: var(--forest); text-decoration: none;
+  }
+  .cta:hover { background: var(--forest-hover); }
+  .cta-note { font-size: 15px; line-height: 1.5; color: var(--ink-muted); margin: 10px 0 0; max-width: 30em; }
+  /* The hero's two pictures, of one made-up yard, taken on a phone: the plan, and the plant list for one of its beds
+     rising over it as it does in the app. Side by side on a computer; on a phone, the plan across the page and the
+     list over its foot, each wide enough to read. (The list's corners are the app's own: 16px on a 390px phone,
+     at whatever size it's shown.) */
+  .shots { position: relative; padding-bottom: 28.5%; }
+  .shots img { display: block; height: auto; border: 1px solid var(--line-strong); }
+  .shots .plan { width: 60%; border-radius: 16px; box-shadow: var(--shadow-raised); }
+  .shots .list { position: absolute; right: 0; bottom: 0; width: 52%; border-radius: 4.1% / 2.06%; box-shadow: var(--shadow-overlay); }
   .points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 8px 0 40px; }
-  .point { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 20px 18px; backdrop-filter: blur(2px); }
-  .point h2 { font: 600 17px/1.3 Inter, sans-serif; margin: 0 0 6px; display: flex; align-items: center; gap: 8px; }
-  .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
-  .point p { margin: 0; font-size: 15.5px; color: var(--ink-soft); }
+  .point { background: var(--surface); border: 1px solid var(--line-strong); border-radius: 16px; box-shadow: var(--shadow-raised); padding: 20px 20px 18px; }
+  .point h2 { font: 600 17px/1.3 Inter, sans-serif; margin: 0 0 6px; }
+  .point p { margin: 0; font-size: 15.5px; color: var(--ink-muted); }
   /* How it works: as on the beta page (site.css), here in its own section. */
   .how-section { margin: 0 0 40px; }
   .how-section h2 { font: 500 26px/1.2 Fraunces, Georgia, serif; margin: 0 0 14px; }
   .how { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 2.3fr 1fr 1fr; gap: 16px; align-items: start; }
   .how li { margin: 0; display: grid; gap: 8px; min-width: 0; }
-  .how a { display: block; border-radius: 10px; }
-  .how img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); box-shadow: 0 6px 16px rgba(60, 40, 10, 0.12); }
-  .how p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--ink-soft); }
+  .how a { display: block; border-radius: 8px; }
+  .how img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line-strong); box-shadow: var(--shadow-raised); }
+  .how p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--ink-muted); }
   .how b { color: var(--ink); }
-  .partners { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--leaf); border-radius: 14px; padding: 22px 24px; max-width: 760px; }
+  .partners { background: var(--surface); border: 1px solid var(--line-strong); border-radius: 16px; box-shadow: var(--shadow-raised); padding: 22px 24px; max-width: 760px; }
   .partners h2 { font: 500 24px/1.2 Fraunces, Georgia, serif; margin: 0 0 8px; }
-  .partners p { margin: 0 0 10px; color: var(--ink-soft); font-size: 16px; }
+  .partners p { margin: 0 0 10px; color: var(--ink-muted); font-size: 16px; }
   .partners p:last-child { margin-bottom: 0; }
-  a { color: var(--leaf-deep); font-weight: 600; text-underline-offset: 3px; }
-  .beta { margin: 18px 0 0; font-size: 17px; }
+  a { color: var(--forest); font-weight: 600; text-underline-offset: 3px; }
+  /* The keyboard's ring, the same on every control: 2px, 2px clear of it. */
+  a:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
   footer .links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
-  footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: space-between; }
+  /* The footer's small print sits straight on the paper. */
+  footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line-strong); font-size: 14px; color: var(--paper-label); display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: space-between; }
   @media (max-width: 760px) {
     .wrap { padding: 20px 16px 36px; }
     .hero { grid-template-columns: 1fr; gap: 28px; padding: 36px 0 28px; }
-    .plan { max-width: 420px; margin: 0 auto; }
+    .shots { max-width: 420px; margin: 0 auto; padding-bottom: 0; }
+    .shots .plan { width: 100%; }
+    .shots .list { position: relative; width: 100%; margin: -28% 0 0; }
     .points { grid-template-columns: 1fr; }
     .lede { font-size: 17.5px; }
     .how { grid-template-columns: 1fr 1fr; }
@@ -128,25 +137,30 @@
   <main>
     <section class="hero">
       <div>
-        <span class="tag">Coming soon</span>
+        <span class="tag">In beta: free while we test</span>
         <h1>Plan a garden that actually works.</h1>
-        <p class="lede">FullGrown draws every plant at its full-grown size, to scale, on your own yard, so you can see in March what your beds will look like in five years. Every fact behind it says where it came from.</p>
-        <p class="beta"><a href="beta/">Try it early: sign up for the beta</a></p>
+        <p class="lede">FullGrown draws every plant at its full-grown size, to scale, on your own yard, and lists the plants that fit each spot: its sun, its soil, your winters. Every fact behind it says where it came from.</p>
+        <p class="cta-row"><a class="cta" href="https://app.fullgrown.garden/">Try it now</a></p>
+        <p class="cta-note">No account needed. It runs in your browser. <a href="beta/">Or sign up to test it</a>: sync between your devices, and a free year for testers who help shape it.</p>
       </div>
-      <img class="plan" src="hero.webp" width="1600" height="1000" alt="FullGrown on a computer: a back yard drawn to scale, a long border along its back fence planted from a southern red oak's shade to full sun in the far corner, sweetshrub, oakleaf hydrangeas, ferns and foamflower under the oak giving way to beautyberry, false indigo, switchgrass and purple coneflower, each plant named and drawn at its full-grown spread.">
+      <!-- Both from one made-up yard (Dec 9), taken from the app on a phone. -->
+      <div class="shots">
+        <img class="plan" src="hero-plan.webp" width="780" height="1120" alt="FullGrown on a phone: a back yard drawn to scale, with a small pond in the lawn beside a fringe tree. A border curls round the pond: Christmas ferns and a wild hydrangea in the tree&#8217;s shade, American beautyberry, pickerelweed in the shallows, purple coneflowers, butterfly milkweed, Arkansas bluestar and pink muhly grass. Each plant is named and drawn at its full-grown size.">
+        <img class="list" src="hero-list.webp" width="780" height="1554" loading="lazy" alt="The plant list, opened for the bed by the patio and searched for native shrubs. The bed takes part shade, clay, and low or moderate water: 109 of 3,805 plants fit it, Blue Ridge blueberry and mapleleaf viburnum first, each with a button to place it.">
+      </div>
     </section>
 
     <section class="points" aria-label="What FullGrown does">
       <div class="point">
-        <h2><span class="dot" style="background:var(--leaf)"></span>Drawn to scale</h2>
+        <h2>Drawn to scale</h2>
         <p>Sketch your yard, house and beds. Place plants at their mature spread, not the size of the pot.</p>
       </div>
       <div class="point">
-        <h2><span class="dot" style="background:var(--teal)"></span>Right for your ZIP</h2>
+        <h2>Right for your ZIP</h2>
         <p>Hardiness and frost dates where you live, whether a plant is native to your state, when it blooms there, and where it grows wild near you.</p>
       </div>
       <div class="point">
-        <h2><span class="dot" style="background:var(--bed)"></span>Every fact sourced</h2>
+        <h2>Every fact sourced</h2>
         <p>Each value names its source: extension services, herbarium records, Kew's World Checklist, and the text of state and federal plant laws.</p>
       </div>
     </section>
