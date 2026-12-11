@@ -23,7 +23,7 @@
 <link rel="preload" href="../fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts.css">
 <!-- (site.css by its version: a browser holding the old one for its 10 minutes drew the new page with it. Raise the number with each change to site.css.) -->
-<link rel="stylesheet" href="../site.css?v=3">
+<link rel="stylesheet" href="../site.css?v=4">
 <!-- Cloudflare Turnstile: the check that a person is filling in the form (the privacy policy lists it). -->
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
@@ -46,6 +46,10 @@
         <p><b>2.</b> Select a bed: the list shows only the plants that fit its sun, soil and moisture.</p></li>
       <li><a href="../shots/filters.webp"><img src="../shots/filters.webp" width="660" height="1165" alt="The plant list on a phone, narrowed to full-sun shrubs native to Arkansas that feed caterpillars and draw butterflies and hummingbirds: four match, Late Figwort first."></a>
         <p><b>3.</b> Narrow it to what you want: native to your state, food for caterpillars, flowers for butterflies.</p></li>
+      <!-- The beta ad's promise, so someone who came for it finds it here; its picture is the ad's own card, from a made-up
+           yard (Jason, Dec 11, question 32). -->
+      <li class="wide-row"><a href="../shots/bloom.webp"><img src="../shots/bloom.webp" width="1040" height="518" alt="The bloom calendar for a meadow bed of ten plants, from butterfly milkweed to little bluestem: each plant's bloom months colored, and a last row counting how many are in bloom each month, the most in July."></a>
+        <p><b>4.</b> See when each plant blooms, and fill the gaps before you buy.</p></li>
     </ol>
     <h2>Or be a tester</h2>
     <p>We're looking for a small group of gardeners to use it on a real yard and tell us what's confusing or missing.</p>
@@ -146,6 +150,8 @@ const FROM = new Map([
   ['sc', 'South Carolina Native Plant Society'],
   // (Not a society: a community page, the Oldham County Grapevine. Jason, Nov 12.)
   ['oldham', 'Oldham County Grapevine'],
+  // (Not a society either: the beta ad's link, fullgrown.garden/beta/?from=ad. Jason, Dec 11, question 32.)
+  ['ad', 'A Facebook or Instagram ad'],
 ]);
 const from = FROM.get(new URLSearchParams(location.search).get('from') ?? '');
 if (from && !form.elements.heard.value) form.elements.heard.value = from;
