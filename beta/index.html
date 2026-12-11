@@ -152,6 +152,8 @@ const FROM = new Map([
   ['oldham', 'Oldham County Grapevine'],
   // (Not a society either: the beta ad's link, fullgrown.garden/beta/?from=ad. Jason, Dec 11, question 32.)
   ['ad', 'A Facebook or Instagram ad'],
+  // (And the Sign up button on FullGrown's own Facebook page: /beta/?from=facebook. Dec 11.)
+  ['facebook', "FullGrown's Facebook page"],
 ]);
 const from = FROM.get(new URLSearchParams(location.search).get('from') ?? '');
 if (from && !form.elements.heard.value) form.elements.heard.value = from;
