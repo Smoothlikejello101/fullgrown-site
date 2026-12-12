@@ -106,9 +106,13 @@ footer nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .how img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line-strong); box-shadow: var(--shadow-raised); }
 .how p { margin: 0; font-size: 14.5px; line-height: 1.45; color: var(--ink-muted); }
 .how b { color: var(--ink); }
+/* A wide picture after the three (the bloom calendar is a card, not a phone): its own row, the picture as wide as the
+   first one and its words lined up with the second (the row's 2.3fr of 4.3, after its two 14px gaps; Dec 11). */
+.how li.wide-row { grid-column: 1 / -1; grid-template-columns: calc((100% - 28px) * 2.3 / 4.3) 1fr; column-gap: 14px; align-items: center; }
 @media (max-width: 640px) {
   .how { grid-template-columns: 1fr 1fr; }
   .how li:first-child { grid-column: 1 / -1; }
+  .how li.wide-row { grid-template-columns: 1fr; }
 }
 
 /* The beta sign-up form */
