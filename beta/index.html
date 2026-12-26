@@ -3,201 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Test FullGrown · Beta sign-up</title>
-<meta name="description" content="Sign up to test FullGrown, a garden planner built on sourced plant facts, on your own yard before it launches. Free during the beta, and a free year after for testers who help shape it.">
-<!-- How the page looks when shared (Facebook, texts and the like): its own picture, not the app icon blown up. No og:url:
-     a share of /beta/?from=tn, or of a society's short link that comes here, keeps its ?from, so the sign-up still says
-     which society it came from. -->
+<meta name="robots" content="noindex">
+<title>FullGrown Garden Planner</title>
+<!-- How the page looks when shared (Facebook, texts and the like): the home page's own. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FullGrown">
-<meta property="og:title" content="Test FullGrown · Beta sign-up">
-<meta property="og:description" content="Sign up to test FullGrown, a garden planner built on sourced plant facts, on your own yard before it launches. Free during the beta, and a free year after for testers who help shape it.">
+<meta property="og:title" content="FullGrown Garden Planner">
+<meta property="og:description" content="Plan a garden that actually works: every plant drawn at its full-grown size on your own yard, with facts you can check. Free to start, with no account.">
 <meta property="og:image" content="https://fullgrown.garden/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="FullGrown: see what will grow in each spot of your yard. A garden plan drawn by FullGrown, with plants at their full-grown size.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16.png">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="preload" href="../fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../fonts.css">
-<!-- (site.css by its version: a browser holding the old one for its 10 minutes drew the new page with it. Raise the number with each change to site.css.) -->
-<link rel="stylesheet" href="../site.css?v=4">
-<!-- Cloudflare Turnstile: the check that a person is filling in the form (the privacy policy lists it). -->
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<!-- The beta's sign-up was here until FullGrown opened to everyone (January 15, 2027). The societies' links and the
+     beta's own still come here: on to the home page. -->
+<meta http-equiv="refresh" content="0; url=/">
 </head>
 <body>
-<div class="wrap">
-  <header><a href="../"><img class="mark" src="../mark.svg" alt="" width="34" height="34"><span class="word">FullGrown</span></a></header>
-
-  <main>
-    <h1>Test FullGrown before it launches</h1>
-    <p class="lede">FullGrown is a garden planner that tells you what will grow in each spot in your yard, and what it will do there. Every plant fact says where it came from.</p>
-    <!-- Straight into the app, for someone who'd rather not wait for an invitation (Jason, Dec 9). -->
-    <p class="cta-row"><a class="cta" href="https://app.fullgrown.garden/">Try it now</a></p>
-    <p class="cta-note">No account needed. It runs in your browser, and your plan stays on your device.</p>
-    <img class="hero-shot" src="../hero.webp" width="1600" height="1000" alt="FullGrown on a computer: a back yard drawn to scale, a long border along its back fence planted from a southern red oak's shade to full sun in the far corner, sweetshrub, oakleaf hydrangeas, ferns and foamflower under the oak giving way to beautyberry, false indigo, switchgrass and purple coneflower, each plant named and drawn at its full-grown spread.">
-    <!-- How it works, in the app's own screens (a real plan, Nov 7): each opens full size. -->
-    <ol class="how" aria-label="How it works">
-      <li><a href="../shots/sun.webp"><img src="../shots/sun.webp" width="1600" height="1219" alt="FullGrown on a computer, checking the sun it worked out on its own: the back yard in four bands from under 3 hours of sun beneath a willow oak and a river birch to 8 hours or more by the patio, the hours written every 10 feet, pins at four spots reading 9.5, 9, 6.5 and 4.5 hours, and the last one said: about 9 hours of sun, full sun, 4.5 of it after 1 pm. A path curves from the patio to a seat under the oak, between two planted beds."></a>
-        <p><b>1.</b> Draw your yard, or trace it from an aerial photo. FullGrown works out the sun in every spot on its own, from your ZIP and what's drawn.</p></li>
-      <li><a href="../shots/bed.webp"><img src="../shots/bed.webp" width="660" height="1165" alt="FullGrown on a phone: the bed along the back of the house selected and the plant list set for it. Its sun comes from the three sun areas over it, 4.5 to 6.5 hours, and its soil is clay: 2,009 of 3,763 plants fit."></a>
-        <p><b>2.</b> Select a bed: the list shows only the plants that fit its sun, soil and moisture.</p></li>
-      <li><a href="../shots/filters.webp"><img src="../shots/filters.webp" width="660" height="1165" alt="The plant list on a phone, narrowed to full-sun shrubs native to Arkansas that feed caterpillars and draw butterflies and hummingbirds: four match, Late Figwort first."></a>
-        <p><b>3.</b> Narrow it to what you want: native to your state, food for caterpillars, flowers for butterflies.</p></li>
-      <!-- The beta ad's promise, so someone who came for it finds it here; its picture is the ad's own card, from a made-up
-           yard (Jason, Dec 11, question 32). -->
-      <li class="wide-row"><a href="../shots/bloom.webp"><img src="../shots/bloom.webp" width="1040" height="518" alt="The bloom calendar for a meadow bed of ten plants, from butterfly milkweed to little bluestem: each plant's bloom months colored, and a last row counting how many are in bloom each month, the most in July."></a>
-        <p><b>4.</b> See when each plant blooms, and fill the gaps before you buy.</p></li>
-    </ol>
-    <h2>Or be a tester</h2>
-    <p>We're looking for a small group of gardeners to use it on a real yard and tell us what's confusing or missing.</p>
-    <ul>
-      <li><strong>Free during the beta,</strong> sync between your devices included. It runs in your phone's or computer's browser.</li>
-      <li><strong>A free year of the paid plan</strong> after launch, for testers whose feedback helps shape it.</li>
-      <li><strong>A few weeks on your own yard,</strong> and a note now and then about what worked and what didn't.</li>
-      <li><strong>Best for gardens in the East and Midwest</strong> for now. The plant list is thinner elsewhere, and we'd still like to hear from you.</li>
-    </ul>
-    <p>Invitations go out in small waves, by email from hello@fullgrown.garden.</p>
-
-    <form id="signup" method="post" novalidate>
-      <label>First name
-        <input type="text" name="first_name" autocomplete="given-name" maxlength="60" required>
-      </label>
-      <label>Email
-        <input type="email" name="email" autocomplete="email" maxlength="254" required>
-      </label>
-      <div>
-        <label for="place">ZIP code or state</label>
-        <input type="text" id="place" name="place" autocomplete="postal-code" minlength="2" maxlength="40" required aria-describedby="place-hint">
-        <p class="hint" id="place-hint">Where the garden is, so we can invite a mix of regions.</p>
-      </div>
-      <fieldset>
-        <legend>Which phone would you use?</legend>
-        <div class="choices">
-          <label><input type="radio" name="phone" value="android"> Android</label>
-          <label><input type="radio" name="phone" value="iphone"> iPhone</label>
-          <label><input type="radio" name="phone" value="other"> Another phone</label>
-          <label><input type="radio" name="phone" value="none"> No smartphone</label>
-        </div>
-      </fieldset>
-      <label class="check"><input type="checkbox" name="computer"> I'd use a computer too</label>
-      <label>What are you planning? <span class="optional">(optional)</span>
-        <textarea name="planning" maxlength="1000" placeholder="A new bed by the patio, replacing some lawn, a whole yard…"></textarea>
-      </label>
-      <label>How did you hear about FullGrown? <span class="optional">(optional)</span>
-        <input type="text" name="heard" maxlength="200">
-      </label>
-      <div class="trap" aria-hidden="true"><label>Leave this empty <input type="text" name="fg_leave_empty" tabindex="-1" autocomplete="off"></label></div>
-      <div class="cf-turnstile human-check" data-sitekey="0x4AAAAAAF1xSAe3qMFDUieQ" data-action="beta-signup" data-theme="auto" data-size="flexible" data-error-callback="checkTrouble"></div>
-      <p class="hint">We use your answers only to run the beta, and delete them when it ends. See the <a href="../privacy/">privacy policy</a>.</p>
-      <div id="message" class="message" role="status" aria-live="polite"></div>
-      <noscript><p class="message warn">This form needs JavaScript. You can also sign up by writing to <a href="mailto:hello@fullgrown.garden">hello@fullgrown.garden</a>.</p></noscript>
-      <button type="submit" disabled>Sign me up</button>
-    </form>
-  </main>
-
-  <footer>
-    <span>FullGrown Garden Planner · made in Arkansas</span>
-    <nav><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../pricing/">Pricing</a><a href="../refunds/">Refunds</a><a href="mailto:hello@fullgrown.garden">hello@fullgrown.garden</a></nav>
-  </footer>
-</div>
-<script>
-// Sends the answers, with Cloudflare Turnstile's token, to FullGrown's server function (supabase/functions/beta-signup
-// in the app's repository). It asks Cloudflare whether a person filled in the form, then records the answers through
-// a database function that checks each one. The key is the public one the app uses: it can do nothing beyond that.
-const SUPABASE = 'https://api.fullgrown.garden'; // (FullGrown's own address for its Supabase project)
-const KEY = 'sb_publishable_R6aLme10zqxx2yceOFQGEA__ayLzqPV';
-const form = document.getElementById('signup');
-const message = document.getElementById('message');
-const button = form.querySelector('button[type=submit]');
-const FIELDS = { 'email': 'your email address', 'first name': 'your first name', 'ZIP code or state': 'the ZIP code or state',
-  'phone': 'which phone you’d use', "what you're planning": 'what you’re planning (it’s a bit long)', 'how you heard': 'how you heard (it’s a bit long)' };
-
-// The message area is always there (empty until needed), so screen readers announce what appears in it.
-function say(text, warn, field) {
-  message.textContent = text;
-  message.className = 'message' + (warn ? ' warn' : '');
-  for (const f of form.querySelectorAll('[aria-invalid]')) f.removeAttribute('aria-invalid');
-  if (field) { field.setAttribute('aria-invalid', 'true'); field.focus(); }
-}
-// Turnstile couldn't load or run (blocked, or offline): say so, with another way to sign up.
-window.checkTrouble = () => {
-  say('The check that you’re a person couldn’t load. Try reloading the page, or write to hello@fullgrown.garden to sign up.', true);
-  return true; // (handled here: Turnstile then doesn't show its own error too)
-};
-function thanks(name) {
-  const done = document.createElement('div');
-  done.className = 'message done';
-  done.setAttribute('role', 'status');
-  done.tabIndex = -1; // focused, so it's read out and the keyboard has somewhere to be
-  done.textContent = `Thanks, ${name}! You’re on the list. Invitations go out in small waves, and yours will come from hello@fullgrown.garden.`;
-  form.replaceWith(done);
-  done.focus();
-}
-button.disabled = false; // the form works once this script has run
-
-// A society's own short link (fullgrown.garden/beta/tn, a page that brings people here as ?from=tn) fills in how they
-// heard, so Jason can tell which society each sign-up came from (Jason, Nov 7); a community page's too (beta/oldham). It's the same answer the form always
-// asked for, shown in its box, and the person can change it. Only these codes; anything else is left alone.
-const FROM = new Map([
-  ['tn', 'Tennessee Native Plant Society'], ['il', 'Illinois Native Plant Society'],
-  ['nc', 'North Carolina Native Plant Society'], ['ky', 'Kentucky Native Plant Society'],
-  ['mo', 'Missouri Native Plant Society'], ['va', 'Virginia Native Plant Society'],
-  ['ga', 'Georgia Native Plant Society'], ['in', 'Indiana Native Plant Society'],
-  ['md', 'Maryland Native Plant Society'], ['pa', 'Pennsylvania Native Plant Society'],
-  ['sc', 'South Carolina Native Plant Society'],
-  // (Not a society: a community page, the Oldham County Grapevine. Jason, Nov 12.)
-  ['oldham', 'Oldham County Grapevine'],
-  // (Not a society either: the beta ad's link, fullgrown.garden/beta/?from=ad. Jason, Dec 11, question 32.)
-  ['ad', 'A Facebook or Instagram ad'],
-  // (And the Sign up button on FullGrown's own Facebook page: /beta/?from=facebook. Dec 11.)
-  ['facebook', "FullGrown's Facebook page"],
-]);
-const from = FROM.get(new URLSearchParams(location.search).get('from') ?? '');
-if (from && !form.elements.heard.value) form.elements.heard.value = from;
-
-form.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const v = (n) => form.elements[n].value.trim();
-  // Only a bot fills the hidden field. (Should a browser's autofill ever do it, the person can still write to us.)
-  if (v('fg_leave_empty')) return say('That didn’t go through. Please write to hello@fullgrown.garden to sign up.', true);
-  const phone = form.querySelector('input[name=phone]:checked');
-  if (!v('first_name')) return say('Please give your first name.', true, form.elements.first_name);
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))) return say('Please check your email address.', true, form.elements.email);
-  if (v('place').length < 2) return say('Please give the garden’s ZIP code or state.', true, form.elements.place);
-  if (!phone) return say('Which phone would you use? Pick one, or "No smartphone".', true, form.querySelector('input[name=phone]'));
-  // (Turnstile puts its token in the form when its check is done: usually by itself, sometimes after a tap on it.)
-  const token = form.querySelector('[name="cf-turnstile-response"]')?.value ?? '';
-  if (!token) return say('One moment: the check that you’re a person, just above the button, hasn’t finished. If it shows a box, tap it, then try again.', true);
-  button.disabled = true;
-  say('Sending…', false);
-  let answer = null;
-  try {
-    const r = await fetch(`${SUPABASE}/functions/v1/beta-signup`, {
-      method: 'POST',
-      headers: { apikey: KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        email: v('email'), first_name: v('first_name'), place: v('place'), phone: phone.value,
-        computer: form.elements.computer.checked, planning: v('planning'), heard: v('heard'), token,
-      }),
-    });
-    answer = await r.json().catch(() => null);
-    if (answer === 'ok') return thanks(v('first_name'));
-    if (answer === 'check-failed') return say('The check that you’re a person didn’t go through. Please do it again, just above the button, and resend.', true);
-    if (answer === 'busy') return say('A lot of people are signing up right now. Please try again in an hour.', true);
-    if (answer === 'too-many') return say('Too many sign-ups from this internet connection in the last hour. Please try again later.', true);
-    if (typeof answer === 'string' && answer.startsWith('invalid: ')) return say(`Please check ${FIELDS[answer.slice(9)] ?? 'your answers'}.`, true);
-    say('That didn’t go through. Please try again, or write to hello@fullgrown.garden.', true);
-  } catch {
-    say('Couldn’t reach the server. Check your connection and try again.', true);
-  } finally {
-    button.disabled = false;
-    // (A token works once: a fresh check for the next try.)
-    if (answer !== 'ok') window.turnstile?.reset();
-  }
-});
-</script>
+<p><a href="/">FullGrown is open to everyone</a>. The beta’s sign-up is closed.</p>
 </body>
 </html>
